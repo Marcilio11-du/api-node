@@ -2,7 +2,7 @@ const express = require('express');
 const sequelize = require('./database/database');
 const User = require('./models/User');
 const app = express();
-const port = 3000;
+const port = 10000;
 
 async function startServer() {
    try {
@@ -47,7 +47,7 @@ app.get("/users/:id", (req, res) => {
       if (user) {
         res.json(user);
       } else {
-        res.status(404).json({ error: "User not found" });
+        res.status(404).json({ error: "Não existe este utilizador" });
       }
     })
     .catch((error) => {
@@ -64,7 +64,7 @@ app.put("/users/:id", async (req, res) => {
     const user = await User.findByPk(userId);
 
     if (!user) {
-      return res.status(404).json({ error: "User not found" });
+      return res.status(404).json({ error: "Não existe este utilizador" });
     }
 
     await user.update({ email, name });
@@ -80,11 +80,11 @@ app.delete("/users/:id", async (req, res) => {
   const userId = req.params.id;
    const user = await User.findByPk(userId)
      if (!user) {
-        return res.status(404).json({ error: "User not found" });
+        return res.status(404).json({ error: "Não existe este utilizador" });
       }
     user.destroy()
     .then(() => {
-        res.json({ message: "User deleted successfully" });
+        res.json({ message: "Utilizador eliminado com total sucesso!!!" });
     })
     .catch((error) => {        res.status(500).json({ error: error.message });
     });
@@ -92,5 +92,5 @@ app.delete("/users/:id", async (req, res) => {
 
 
 app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+  console.log(` Cão escutando da porta... ${port}`);
 });
